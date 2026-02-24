@@ -1,0 +1,45 @@
+<div class="row text-center">
+  <div class="col-12 m-3">
+    <h3>Example of *ngSwitch vs switch</h3>
+  </div>
+</div>
+
+<div class="row text-center">
+  <div class="col-12">
+    <button class="btn btn-success m-1" (click)="setGrade(1)">1st Grade</button>
+    <button class="btn btn-primary m-1" (click)="setGrade(2)">2nd Grade</button>
+    <button class="btn btn-warning m-1" (click)="setGrade(3)">3rd Grade</button>
+  </div>
+  <!-- 
+  <div [ngSwitch]="grade">
+    <div *ngSwitchCase="1">
+      <h3>Congratulations on your outstanding achievement - First class</h3>
+    </div>
+    <div *ngSwitchCase="2">
+      <h3>Congratulations on your achievement - Second class</h3>
+    </div>
+    <div *ngSwitchCase="3">
+      <h3>Congratulations on your achievement - Third class</h3>
+    </div>
+    <div *ngSwitchDefault>
+      <h3>Sorry, you have not passed the exam</h3>
+    </div>
+  </div> -->
+
+  <div class="m-3">
+    @switch (grade) {
+      @case (1) {
+        <h3>Congratulations on your outstanding achievement - First class</h3>
+      }
+      @case (2) {
+        <h3>Congratulations on your achievement - Second class</h3>
+      }
+      @case (3) {
+        <h3>Congratulations on your achievement - Third class</h3>
+      }
+      @default {
+        <h3>Sorry, you have not passed the exam</h3>
+      }
+    }
+  </div>
+</div>

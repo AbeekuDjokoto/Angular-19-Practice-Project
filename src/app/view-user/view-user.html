@@ -1,0 +1,16 @@
+<div class="container w-50">
+  <app-reusuable [childProperty]="parentProperty"></app-reusuable>
+  <h2 class="text-center m-4">View User</h2>
+  <div class="p-5 mt-5 mx-auto bg-secondary text-white">
+    @if (userData) {
+      <div>
+        <h5>User Name: {{ userData.name }}</h5>
+        <p>User Email: {{ userData.email }}</p>
+        <p>User Username: {{ userData.username }}</p>
+      </div>
+    } @else {
+      <p>Loading...</p>
+    }
+    <button class="btn btn-primary m-2" (click)="onClose()">Close</button>
+  </div>
+</div>

@@ -1,0 +1,55 @@
+<div class="container w-75">
+  <app-reusuable [childProperty]="parentProperty"></app-reusuable>
+  <form class="mx-auto p-5 mt-5 bg-info" [formGroup]="updateUserForm" (ngSubmit)="onSubmit()">
+    <h2 class="text-center m-4">Update User</h2>
+    <div class="form-group m-2">
+      <label>Name: </label>
+      <input type="text" class="form-control" placeholder="Enter Name" formControlName="name" />
+      @if (
+        updateUserForm.get('name')?.errors?.['required'] && updateUserForm.get('name')?.touched
+      ) {
+        <small class="text-danger">Name is required</small>
+      }
+      @if (updateUserForm.get('name')?.errors?.['pattern'] && updateUserForm.get('name')?.touched) {
+        <small class="text-danger">Name must be a valid name</small>
+      }
+    </div>
+    <div class="form-group m-2">
+      <label>Email: </label>
+      <input type="email" class="form-control" placeholder="Enter Email" formControlName="email" />
+      @if (
+        updateUserForm.get('email')?.errors?.['required'] && updateUserForm.get('email')?.touched
+      ) {
+        <small class="text-danger">Email is required</small>
+      }
+      @if (updateUserForm.get('email')?.errors?.['email'] && updateUserForm.get('email')?.touched) {
+        <small class="text-danger">Invalid email address</small>
+      }
+    </div>
+    <div class="form-group m-2">
+      <label>Username: </label>
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Enter Username"
+        formControlName="username"
+      />
+      @if (
+        updateUserForm.get('username')?.errors?.['required'] &&
+        updateUserForm.get('username')?.touched
+      ) {
+        <small class="text-danger">Username is required</small>
+      }
+      @if (
+        updateUserForm.get('username')?.errors?.['minlength'] &&
+        updateUserForm.get('username')?.touched
+      ) {
+        <small class="text-danger">Username must be at least 10 characters long</small>
+      }
+    </div>
+    <div class="text-center m-3">
+      <button class="btn btn-success btn-lg m-1">Update</button>
+      <button class="btn btn-danger btn-lg m-1" (click)="onCancel()">Cancel</button>
+    </div>
+  </form>
+</div>

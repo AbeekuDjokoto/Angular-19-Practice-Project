@@ -1,0 +1,36 @@
+<div class="row text-center">
+  <div class="col-12 m-3">
+    <b>Example of *ngIf vs if</b>
+  </div>
+</div>
+
+<div class="row text-center">
+  <div class="col-4">
+    <div><input type="checkbox" (click)="onClick()" />Terms and Conditions</div>
+    <!-- <div *ngIf="isChecked">
+      <button class="btn btn-success">Submit</button>
+    </div> -->
+    @if (isChecked) {
+      <button class="btn btn-success">Submit</button>
+    }
+  </div>
+  <div class="col-4">
+    <!-- <div class="m-2" *ngIf="isVisible">
+      <input type="text" value="FEDLearning" />
+    </div> -->
+    @if (isVisible) {
+      <input type="text" value="FEDLearning" />
+    }
+    <button class="btn btn-primary m-2" (click)="show()">Show</button>
+    <button class="btn btn-danger m-2" (click)="hide()">Hide</button>
+  </div>
+  <div class="col-4">
+    <input type="text" class="m-1" [(ngModel)]="input1" />
+    <input type="text" [(ngModel)]="input2" />
+  </div>
+  @if (input1 !== input2) {
+    <h4 class="text-danger">Both Values are not equal</h4>
+  } @else {
+    <h4 class="text-success">Both Values are equal</h4>
+  }
+</div>

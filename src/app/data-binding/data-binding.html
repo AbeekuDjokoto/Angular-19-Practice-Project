@@ -1,0 +1,39 @@
+<div align="center">
+  <h2>User name: {{ dummyData.name }}</h2>
+  @if (isEligibleForSubscription) {
+    <h2>You are eligible for subscription</h2>
+  } @else {
+    <h2>You are not eligible for subscription</h2>
+  }
+  <h4>One Way Data Binding</h4>
+  <div>
+    <p>1. Interpolation</p>
+    <p>
+      <b>{{ topic }} from {{ name }}</b>
+    </p>
+  </div>
+  <div>
+    <p>2. Property Binding</p>
+    <img [src]="image" alt="Google Logo" />
+  </div>
+  <div>
+    <p>3. Event Binding</p>
+    <button (click)="onSave()">Save</button>
+    <select (change)="onChange($event)">
+      <option value="country">Country</option>
+      <option value="india">India</option>
+      <option value="usa">USA</option>
+      <option value="france">France</option>
+      <option value="germany">Germany</option>
+      <option value="italy">Italy</option>
+      <option value="spain">Spain</option>
+      <option value="portugal">Portugal</option>
+      <option value="southafrica">South Africa</option>
+    </select>
+  </div>
+  <div>
+    <p>4. Two Way Data Binding</p>
+    <input type="text" [(ngModel)]="random" />
+    <p>Random: {{ random }}</p>
+  </div>
+</div>

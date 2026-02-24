@@ -1,0 +1,22 @@
+<div class="container">
+  <h2 class="text-center m-4">Angular 19: Resource() & rxResource() API</h2>
+
+  <table class="table table-success table-striped">
+    <thead>
+      <tr>
+        <th class="col-2">User ID</th>
+        <th class="col-2">Username</th>
+        <th class="col-3">Email</th>
+        <th class="col-2">Password</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of apiData.value()">
+        <td>{{ item.user_id }}</td>
+        <td>{{ item.username }}</td>
+        <td>{{ item.email }}</td>
+        <td>{{ item.password }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

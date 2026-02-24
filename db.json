@@ -1,0 +1,16 @@
+{
+  "Users": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "email": "john.doe@example.com",
+      "username": "john.doe"
+    },
+    {
+      "id": 2,
+      "name": "AbeekuD",
+      "email": "djokotoabeeku619@gmail.com",
+      "username": "AbeekuDjokoto"
+    }
+  ]
+}

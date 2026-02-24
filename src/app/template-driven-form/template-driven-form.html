@@ -1,0 +1,85 @@
+<div class="container">
+  <form #userForm="ngForm" (ngSubmit)="onSubmit(userForm)" novalidate>
+    <h2 class="text-center">User Information</h2>
+    <div class="form-group m-2">
+      <label>First Name</label>
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Enter First Name"
+        name="firstName"
+        [(ngModel)]="userObject.firstName"
+        #fname="ngModel"
+        required
+        minlength="3"
+      />
+      @if (fname.errors?.['required'] && fname.touched) {
+        <small class="text-danger">First Name is required</small>
+      }
+      @if (fname.errors?.['minlength'] && fname.touched) {
+        <small class="text-danger">First Name must be at least 3 characters long</small>
+      }
+    </div>
+    <div class="form-group m-2">
+      <label>Last Name</label>
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Enter Last Name"
+        name="lastName"
+        [(ngModel)]="userObject.lastName"
+        #lname="ngModel"
+        required
+        minlength="3"
+      />
+      @if (lname.errors?.['required'] && lname.touched) {
+        <small class="text-danger">Last Name is required</small>
+      }
+      @if (lname.errors?.['minlength'] && lname.touched) {
+        <small class="text-danger">Last Name must be at least 3 characters long</small>
+      }
+    </div>
+    <div class="form-group m-2">
+      <label>Email</label>
+      <input
+        type="email"
+        class="form-control"
+        placeholder="Enter Email"
+        name="email"
+        [(ngModel)]="userObject.email"
+        #email="ngModel"
+        required
+        email
+      />
+      @if (email.errors?.['required'] && email.touched) {
+        <small class="text-danger">Email is required</small>
+      }
+      @if (email.errors?.['email'] && email.touched) {
+        <small class="text-danger">Invalid email address</small>
+      }
+    </div>
+    <div class="form-group m-2">
+      <label>Password</label>
+      <input
+        type="password"
+        class="form-control"
+        placeholder="Enter Password"
+        name="password"
+        [(ngModel)]="userObject.password"
+      />
+    </div>
+    <div class="form-check m-2">
+      <label>Check me out</label>
+      <input
+        type="checkbox"
+        class="form-check-input"
+        name="isChecked"
+        [(ngModel)]="userObject.isChecked"
+      />
+    </div>
+    <button class="btn btn-success m-2" [disabled]="userForm.invalid">Submit</button>
+    <!-- <button class="btn btn-warning m-2" (click)="setValues(userForm)">Set Values</button> -->
+    <button class="btn btn-primary m-2" (click)="patchValues(userForm)">Patch Values</button>
+    <!-- <button class="btn btn-secondary m-2" (click)="resetValues(userForm)">Reset Values</button> -->
+  </form>
+</div>

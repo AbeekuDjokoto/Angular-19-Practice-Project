@@ -1,0 +1,31 @@
+<div class="container">
+  <app-reusuable [childProperty]="parentProperty"></app-reusuable>
+  <h2 class="text-center m-4">Angular 19: CRUD Operations with JSON Server</h2>
+
+  <table class="table table-success table-striped">
+    <thead>
+      <tr>
+        <th class="col-2">ID</th>
+        <th class="col-2">Name</th>
+        <th class="col-2">Username</th>
+        <th class="col-3">Email</th>
+        <th class="col-1">Update</th>
+        <th class="col-1">View</th>
+        <th class="col-1">Delete</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of apiData">
+        <td>{{ item.id }}</td>
+        <td>{{ item.name }}</td>
+        <td>{{ item.username }}</td>
+        <td>{{ item.email }}</td>
+        <td><button class="btn btn-primary" (click)="onUpdateUser(item.id)">Update</button></td>
+        <td><button class="btn btn-success" (click)="onViewUser(item.id)">View</button></td>
+        <td><button class="btn btn-danger" (click)="onDeleteUser(item.id)">Delete</button></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button class="btn btn-info m-2" (click)="addNewUser()">Add New User</button>
+</div>

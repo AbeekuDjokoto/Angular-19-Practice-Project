@@ -1,0 +1,48 @@
+@for (employee of employees; track employee.empNumber; let i = $index, f = $first, l = $last) {
+  @if (f === true) {
+    <li style="color: green">{{ employee.empName }}</li>
+  } @else if (l === true) {
+    <li style="color: red">{{ employee.empName }}</li>
+  } @else {
+    <li style="color: blue">{{ employee.empName }}</li>
+  }
+} @empty {
+  <li>No employees found</li>
+}
+
+<div class="row text-center">
+  <div class="col-4">
+    <select name="" id="" class="p-2">
+      <option [value]="emp.empNumber" *ngFor="let emp of employees">
+        {{ emp.empName }} - {{ emp.empNumber }}
+      </option>
+    </select>
+  </div>
+
+  <div class="col-4">
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Number</th>
+          <th>Email</th>
+          <th>Department</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let emp of employees">
+          <td>{{ emp.empName }}</td>
+          <td>{{ emp.empNumber }}</td>
+          <td>{{ emp.empEmail }}</td>
+          <td>{{ emp.empDept }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="col-2">
+    <ol>
+      <li *ngFor="let company of companyList">{{ company }}</li>
+    </ol>
+  </div>
+</div>

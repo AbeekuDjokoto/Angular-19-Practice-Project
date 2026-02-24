@@ -1,0 +1,57 @@
+<div class="container text-center">
+  <h3 class="text-info">Session Storage</h3>
+  <div class="row m-4">
+    <div class="col-3">
+      <button class="btn-info btn" (click)="setSession()">Set Session</button>
+    </div>
+    <div class="col-3">
+      <button class="btn-info btn" (click)="getSession()">Get Session</button>
+    </div>
+    <div class="col-3">
+      <button class="btn-info btn" (click)="removeSession()">Remove Session</button>
+    </div>
+    <div class="col-3">
+      <button class="btn-info btn" (click)="clearSession()">Clear Session</button>
+    </div>
+  </div>
+  @if (sessionData) {
+    <h4 class="text-info">Session Data: {{ sessionData }}</h4>
+  }
+
+  <hr />
+  <h3 class="text-info">Local Storage</h3>
+  <div class="row m-4">
+    <div class="col-3">
+      <button class="btn-success btn" (click)="setLocal()">Set Local</button>
+    </div>
+    <div class="col-3">
+      <button class="btn-success btn" (click)="getLocal()">Get Local</button>
+    </div>
+    <div class="col-3">
+      <button class="btn-success btn" (click)="removeLocal()">Remove Local</button>
+    </div>
+    <div class="col-3">
+      <button class="btn-success btn" (click)="clearLocal()">Clear Local</button>
+    </div>
+  </div>
+  @if (localData) {
+    <h4 class="text-info">Local Data: {{ localData }}</h4>
+  }
+
+  <hr />
+  <h3 class="text-info">Cookie Storage</h3>
+  <div class="row m-4">
+    <div class="col-3">
+      <button class="btn-warning btn" (click)="setCookie()">Set Cookie</button>
+    </div>
+    <div class="col-3">
+      <button class="btn-warning btn" (click)="getCookie()">Get Cookie</button>
+    </div>
+    <div class="col-3">
+      <button class="btn-warning btn" (click)="removeCookie()">Remove Cookie</button>
+    </div>
+  </div>
+  @if (cookieData) {
+    <h4 class="text-info">Cookie Data: {{ cookieData }}</h4>
+  }
+</div>

@@ -1,0 +1,126 @@
+<div class="container">
+  <form [formGroup]="reactiveForm" (ngSubmit)="onSubmit()">
+    <h2 class="text-center">Reactive Form: User Information</h2>
+    <div class="form-group m-2">
+      <label>First Name</label>
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Enter First Name"
+        name="firstName"
+        formControlName="firstName"
+      />
+      @if (
+        reactiveForm.get('firstName')?.errors?.['required'] &&
+        reactiveForm.get('firstName')?.touched
+      ) {
+        <small class="text-danger">First Name is required</small>
+      }
+      @if (
+        reactiveForm.get('firstName')?.errors?.['pattern'] && reactiveForm.get('firstName')?.touched
+      ) {
+        <small class="text-danger">First Name must be a valid name</small>
+      }
+    </div>
+    <div class="form-group m-2">
+      <label>Last Name</label>
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Enter Last Name"
+        name="lastName"
+        formControlName="lastName"
+      />
+      @if (
+        reactiveForm.get('lastName')?.errors?.['required'] && reactiveForm.get('lastName')?.touched
+      ) {
+        <small class="text-danger">Last Name is required</small>
+      }
+      @if (
+        reactiveForm.get('lastName')?.errors?.['minlength'] && reactiveForm.get('lastName')?.touched
+      ) {
+        <small class="text-danger">Last Name must be at least 10 characters long</small>
+      }
+    </div>
+    <div class="form-group m-2">
+      <label>Email</label>
+      <input
+        type="email"
+        class="form-control"
+        placeholder="Enter Email"
+        name="email"
+        formControlName="email"
+      />
+      @if (reactiveForm.get('email')?.errors?.['required'] && reactiveForm.get('email')?.touched) {
+        <small class="text-danger">Email is required</small>
+      }
+      @if (reactiveForm.get('email')?.errors?.['email'] && reactiveForm.get('email')?.touched) {
+        <small class="text-danger">Invalid email address</small>
+      }
+    </div>
+    <div class="form-group m-2">
+      <label>Password</label>
+      <input
+        type="password"
+        class="form-control"
+        placeholder="Enter Password"
+        name="password"
+        formControlName="password"
+      />
+      @if (
+        reactiveForm.get('password')?.errors?.['required'] && reactiveForm.get('password')?.touched
+      ) {
+        <small class="text-danger">Password is required</small>
+      }
+    </div>
+    <div class="form-check m-2">
+      <label>Check me out</label>
+      <input
+        type="checkbox"
+        class="form-check-input"
+        name="isChecked"
+        formControlName="isChecked"
+      />
+    </div>
+
+    <div class="form-group m-2" formArrayName="skills">
+      <button class="btn btn-primary" (click)="addSkill()">Add Skill</button>
+
+      <div *ngFor="let skill of skills.controls; let i = index">
+        <div [formGroupName]="i">
+          {{ i + 1 }} Skill name: <input type="text" formControlName="skill" />
+          <button class="btn btn-danger" (click)="removeSkill(i)">Remove</button>
+        </div>
+      </div>
+    </div>
+
+    <div formGroupName="address">
+      <div class="form-group m-2">
+        <label>Street</label>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Enter Street"
+          formControlName="street"
+        />
+      </div>
+      <div class="form-group m-2">
+        <label>City</label>
+        <input type="text" class="form-control" placeholder="Enter City" formControlName="city" />
+      </div>
+      <div class="form-group m-2">
+        <label>Pincode</label>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Enter Pincode"
+          formControlName="pincode"
+        />
+      </div>
+    </div>
+    <button class="btn btn-success m-2" [disabled]="reactiveForm.invalid">Submit</button>
+    <button class="btn btn-warning m-2" (click)="setAllValues()">Set Values</button>
+    <button class="btn btn-primary m-2" (click)="patchValues()">Set Partial Values</button>
+    <button class="btn btn-secondary m-2" (click)="resetValues()">Reset Values</button>
+  </form>
+</div>

@@ -1,0 +1,39 @@
+import { Routes } from '@angular/router';
+import { User } from './user/user';
+import { DataBinding } from './data-binding/data-binding';
+import { StructuralDirectiveNgifVsIf } from './structural-directive-ngif-vs-if/structural-directive-ngif-vs-if';
+import { AttributeDirective } from './attribute-directive/attribute-directive';
+import { PageNotFound } from './page-not-found/page-not-found';
+import { BuiltInPipes } from './built-in-pipes/built-in-pipes';
+import { TemplateDrivenForm } from './template-driven-form/template-driven-form';
+import { ReactiveForm } from './reactive-form/reactive-form';
+import { Profile } from './profile/profile';
+import { CRUD } from './crud/crud';
+import { AddUser } from './add-user/add-user';
+import { UpdateUser } from './update-user/update-user';
+import { ViewUser } from './view-user/view-user';
+import { ResourceApi } from './resource-api/resource-api';
+import { Reusuable } from './reusuable/reusuable';
+import { Parent } from './parent/parent';
+import { Storage } from './storage/storage';
+
+export const routes: Routes = [
+  { path: '', redirectTo: 'user', pathMatch: 'full' },
+  { path: 'user', component: User },
+  { path: 'data-binding', component: DataBinding },
+  { path: 'structural-directive', component: StructuralDirectiveNgifVsIf },
+  { path: 'attribute-directive', component: AttributeDirective },
+  { path: 'built-in-pipes', component: BuiltInPipes },
+  { path: 'tdf', component: TemplateDrivenForm },
+  { path: 'rf', component: ReactiveForm },
+  { path: 'profile', component: Profile },
+  { path: 'crud', component: CRUD },
+  { path: 'adduser', component: AddUser },
+  { path: 'updateuser/:id', component: UpdateUser },
+  { path: 'viewuser/:id', component: ViewUser },
+  { path: 'resourceapi', component: ResourceApi },
+  { path: 'reusuable', component: Reusuable },
+  { path: 'parent', component: Parent },
+  { path: 'storage', component: Storage },
+  { path: '**', component: PageNotFound },
+];
